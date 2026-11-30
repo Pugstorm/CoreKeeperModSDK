@@ -3,42 +3,34 @@ using System.Collections.Generic;
 using UnityEditor;
 using PugMod;
 using System;
-using UnityEditor.SceneManagement;
+using UnityEngine;
 using System.Linq;
 
 public class ModBuilderCustomScenesProcessor : IPugModBuilderProcessor
 {
     public void Execute(ModBuilderSettings settings, string installDirectory, List<string> assetPaths)
     {
-        string normalizedModPath = settings.modPath.Replace('\\', '/').TrimEnd('/');
-
         var sceneDataBlocks = new List<CustomSceneDataBlock>();
 
-        foreach (var sceneDataBlock in ScriptableDataEditorUtility.GetCachedDataBlocks<CustomSceneDataBlock>())
+        foreach (var guid in AssetDatabase.FindAssets($"t:{nameof(CustomSceneDataBlock)}", new[] { settings.modPath }))
         {
+            var sceneDataBlock = AssetDatabase.LoadAssetAtPath<CustomSceneDataBlock>(AssetDatabase.GUIDToAssetPath(guid));
+
+            if (sceneDataBlock == null)
+            {
+                continue;
+            }
+
             if (!sceneDataBlock.sceneReference.IsAssigned())
             {
-                continue;
-            }
-            string assetPath = AssetDatabase.GetAssetPath(sceneDataBlock)?.Replace('\\', '/');
-            if (string.IsNullOrEmpty(assetPath))
-            {
+                Debug.LogWarning($"Custom scene data block {sceneDataBlock.name} in the mod {settings.name} has no scene assigned and will not be processed.", sceneDataBlock);
                 continue;
             }
 
-            bool isInsideMod = assetPath.Equals(normalizedModPath, StringComparison.OrdinalIgnoreCase)
-                || assetPath.StartsWith(normalizedModPath + "/", StringComparison.OrdinalIgnoreCase);
-
-            if (isInsideMod)
-            {
-                sceneDataBlocks.Add(sceneDataBlock);
-            }
+            sceneDataBlocks.Add(sceneDataBlock);
         }
 
-        var activeScene = EditorSceneManager.GetActiveScene();
-        bool hasActiveScene = activeScene.IsValid() && !string.IsNullOrEmpty(activeScene.path);
-
-        if (sceneDataBlocks.Count > 0 && hasActiveScene)
+        if (sceneDataBlocks.Count > 0)
         {
             ModBuilder.SaveOpenScenesWithPath();
 
@@ -47,7 +39,7 @@ public class ModBuilderCustomScenesProcessor : IPugModBuilderProcessor
             var sceneNames = string.Join(", ", sceneDataBlocks.Select(s => s.sceneReference.AssetName()));
 
             bool userWantToProcessScene = EditorUtility.DisplayDialog("Custom Scene Processing", $"Would you like to process the scene {sceneNames} belonging to the mod: {settings.name}? " +
-                $"Cancelling will not process the scene, but will proceed with the rest of the mod building.", "OK");
+                $"Skipping will not process the scene, but will proceed with the rest of the mod building.", "Process", "Skip");
 
             if (!userWantToProcessScene)
             {

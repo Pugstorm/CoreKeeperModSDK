@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -196,7 +196,24 @@ namespace PugMod
 						return;
 					}
 
+					var modSettings = _modSettings.FirstOrDefault(x => x.metadata.name == _steamModList.value);
+
+					if (modSettings == null)
+					{
+						return;
+					}
+
+					modSettings.steamThumbnailPath = thumbnailPath;
+					EditorUtility.SetDirty(modSettings);
+					AssetDatabase.SaveAssetIfDirty(modSettings);
+
 					_thumbnailPath = thumbnailPath;
+
+					if (_steamThumbnailUpload.image != null)
+					{
+						UnityEngine.Object.DestroyImmediate(_steamThumbnailUpload.image);
+					}
+					
 					Texture2D thumbnailPreviewTexture = new(1,1);
 					thumbnailPreviewTexture.LoadImage(File.ReadAllBytes(thumbnailPath));
 					_steamThumbnailUpload.image = thumbnailPreviewTexture;
@@ -619,6 +636,16 @@ namespace PugMod
 					}
 
 					_steamThumbnailUpload.image = null;
+					var modSettings = _modSettings.FirstOrDefault(x => x.metadata.name == modName);
+					
+					if (modSettings != null && File.Exists(modSettings.steamThumbnailPath))
+					{
+						_thumbnailPath = modSettings.steamThumbnailPath;
+						Texture2D thumbnailPreviewTexture = new(1, 1);
+						thumbnailPreviewTexture.LoadImage(File.ReadAllBytes(_thumbnailPath));
+						_steamThumbnailUpload.image = thumbnailPreviewTexture;
+					}
+
 					RefreshAdditionalMedia();
 				}
 				var modPaths = GetModPaths();

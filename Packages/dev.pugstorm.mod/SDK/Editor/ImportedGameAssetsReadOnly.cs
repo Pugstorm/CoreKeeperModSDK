@@ -6,6 +6,21 @@ using UnityEngine;
 
 namespace PugMod
 {
+	/// <summary>
+	/// Marks the imported Core Keeper base game assets as read-only in the Editor.
+	///
+	/// The assets live under Packages/ as an embedded package (a plain folder with a package.json),
+	/// which keeps them out of Assets/ and visible in the Package Manager window. Unity does not
+	/// enforce read-only for embedded packages the way it does for tarball/git/registry packages
+	/// resolved into Library/PackageCache, so this is soft, scriptable enforcement instead: it blocks
+	/// edits, deletes, moves, and saves made through Unity's normal asset pipeline (Project window,
+	/// Inspector, drag-and-drop, etc.) and shows the standard version-control-style padlock overlay.
+	/// A determined user could still bypass it via direct file system access outside the Editor.
+	///
+	/// AssetPackager's own automated update pipeline briefly disables this guard via
+	/// <see cref="AllowInternalWrites"/> while it repairs and republishes the folder, since it needs
+	/// to create/move/save files inside the protected root as part of a legitimate update.
+	/// </summary>
 	internal sealed class ImportedGameAssetsReadOnly : AssetModificationProcessor
 	{
 		internal const string ProtectedRoot = "Packages/" + AssetPackager.ASSET_PACKAGE_NAME;

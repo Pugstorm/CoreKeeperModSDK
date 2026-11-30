@@ -14,6 +14,7 @@ public class ModBuilderSettings : ScriptableObject
 	};
 	
 	public string modPath = "Assets/Mod";
+	[HideInInspector] public string steamThumbnailPath;
 
 	public bool forceReimport = true;
 	public bool buildBundles = true;

@@ -1,0 +1,741 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1079032877593378099
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6981032852217893977}
+  - component: {fileID: 4164507214345634789}
+  - component: {fileID: -1478544940693495349}
+  - component: {fileID: -3315031941616073996}
+  - component: {fileID: -5214872118454234098}
+  - component: {fileID: -1570740171647130066}
+  - component: {fileID: 1655334241864386370}
+  - component: {fileID: 3421646533521236768}
+  - component: {fileID: 6006396358566837980}
+  - component: {fileID: 2408510077956113027}
+  - component: {fileID: -6126514243180674255}
+  - component: {fileID: -1467599478883854793}
+  - component: {fileID: -5912370305574063209}
+  - component: {fileID: -1881372350514242527}
+  - component: {fileID: -1631281963905847828}
+  - component: {fileID: 543511199528345891}
+  - component: {fileID: -1944030801504157920}
+  - component: {fileID: 6867260018831058765}
+  - component: {fileID: 1825923352253544862}
+  - component: {fileID: 5327954064021867917}
+  m_Layer: 0
+  m_Name: MyNewWorkbenchLogic
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6981032852217893977
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079032877593378099}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4164507214345634789
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079032877593378099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 318086258, guid: 3392f4c23e1d8662d749dabb2361ee02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objectName: MyNewWorkbench1
+  initialAmount: 1
+  variation: 0
+  variationIsDynamic: 0
+  variationToToggleTo: 0
+  objectType: 800
+  tags: 19000000
+  rarity: 3
+  salvageMultiplier: 1
+  graphicalPrefab: {fileID: 1166939516724878052, guid: 4889d8fdd69d25a4ca4abb302374759c,
+    type: 3}
+  graphicalRef:
+    m_address:
+      m_low: -2385555355402144951
+      m_high: -1955482683770948885
+  authoringRef:
+    m_address:
+      m_low: -5335516840609041055
+      m_high: 2864930757923916505
+  isCustomScenePrefab: 0
+  additionalSprites: []
+--- !u!114 &-1478544940693495349
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079032877593378099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 244469479, guid: 3392f4c23e1d8662d749dabb2361ee02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sellValue: -1
+  buyValueMultiplier: 1
+  icon: {fileID: -1981147998, guid: 5b5e308d2fb910a4a884b3d92867eda0, type: 3}
+  iconOffset: {x: 0, y: 0}
+  smallIcon: {fileID: -1981147998, guid: 5b5e308d2fb910a4a884b3d92867eda0, type: 3}
+  isStackable: 1
+  requiredObjectsToCraft:
+  - objectName: AncientCoin
+    amount: 45
+  craftingTime: 2
+--- !u!114 &-3315031941616073996
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079032877593378099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1018308397, guid: 3392f4c23e1d8662d749dabb2361ee02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  craftingType: 0
+  showLoopEffectOnOutputSlot: 0
+  allInventoryIsForSingleCraft: 0
+  canCraftObjects:
+  - objectID: 0
+    moddedObjectID: MyNewSword1
+    amount: 1
+    craftingConsumesEntityAmount: 0
+    entityAmountToConsume: 0
+    allowCraftingNone: 0
+    craftingTime: 3
+    hasPrerequisites: 0
+    prerequisites:
+      contentBundlePresent:
+        hasValue: 0
+        value:
+          m_address:
+            m_low: 0
+            m_high: 0
+      contentBundleAbsent:
+        hasValue: 0
+        value:
+          m_address:
+            m_low: 0
+            m_high: 0
+      birdBossKilled: 0
+      octopusBossKilled: 0
+      scarabBossKilled: 0
+      hydraBossNatureKilled: 0
+      hydraBossSeaKilled: 0
+      hydraBossDesertKilled: 0
+  - objectID: 0
+    moddedObjectID: MyNewBow1
+    amount: 1
+    craftingConsumesEntityAmount: 0
+    entityAmountToConsume: 0
+    allowCraftingNone: 0
+    craftingTime: 3
+    hasPrerequisites: 0
+    prerequisites:
+      contentBundlePresent:
+        hasValue: 0
+        value:
+          m_address:
+            m_low: 0
+            m_high: 0
+      contentBundleAbsent:
+        hasValue: 0
+        value:
+          m_address:
+            m_low: 0
+            m_high: 0
+      birdBossKilled: 0
+      octopusBossKilled: 0
+      scarabBossKilled: 0
+      hydraBossNatureKilled: 0
+      hydraBossSeaKilled: 0
+      hydraBossDesertKilled: 0
+  - objectID: 0
+    moddedObjectID: MyNewStaff1
+    amount: 1
+    craftingConsumesEntityAmount: 0
+    entityAmountToConsume: 0
+    allowCraftingNone: 0
+    craftingTime: 3
+    hasPrerequisites: 0
+    prerequisites:
+      contentBundlePresent:
+        hasValue: 0
+        value:
+          m_address:
+            m_low: 0
+            m_high: 0
+      contentBundleAbsent:
+        hasValue: 0
+        value:
+          m_address:
+            m_low: 0
+            m_high: 0
+      birdBossKilled: 0
+      octopusBossKilled: 0
+      scarabBossKilled: 0
+      hydraBossNatureKilled: 0
+      hydraBossSeaKilled: 0
+      hydraBossDesertKilled: 0
+  - objectID: 0
+    moddedObjectID: MyNewPlatehelm1
+    amount: 1
+    craftingConsumesEntityAmount: 0
+    entityAmountToConsume: 0
+    allowCraftingNone: 0
+    craftingTime: 3
+    hasPrerequisites: 0
+    prerequisites:
+      contentBundlePresent:
+        hasValue: 0
+        value:
+          m_address:
+            m_low: 0
+            m_high: 0
+      contentBundleAbsent:
+        hasValue: 0
+        value:
+          m_address:
+            m_low: 0
+            m_high: 0
+      birdBossKilled: 0
+      octopusBossKilled: 0
+      scarabBossKilled: 0
+      hydraBossNatureKilled: 0
+      hydraBossSeaKilled: 0
+      hydraBossDesertKilled: 0
+  - objectID: 0
+    moddedObjectID: MyNewPlatebody1
+    amount: 1
+    craftingConsumesEntityAmount: 0
+    entityAmountToConsume: 0
+    allowCraftingNone: 0
+    craftingTime: 3
+    hasPrerequisites: 0
+    prerequisites:
+      contentBundlePresent:
+        hasValue: 0
+        value:
+          m_address:
+            m_low: 0
+            m_high: 0
+      contentBundleAbsent:
+        hasValue: 0
+        value:
+          m_address:
+            m_low: 0
+            m_high: 0
+      birdBossKilled: 0
+      octopusBossKilled: 0
+      scarabBossKilled: 0
+      hydraBossNatureKilled: 0
+      hydraBossSeaKilled: 0
+      hydraBossDesertKilled: 0
+  - objectID: 0
+    moddedObjectID: MyNewPlatelegs1
+    amount: 1
+    craftingConsumesEntityAmount: 0
+    entityAmountToConsume: 0
+    allowCraftingNone: 0
+    craftingTime: 3
+    hasPrerequisites: 0
+    prerequisites:
+      contentBundlePresent:
+        hasValue: 0
+        value:
+          m_address:
+            m_low: 0
+            m_high: 0
+      contentBundleAbsent:
+        hasValue: 0
+        value:
+          m_address:
+            m_low: 0
+            m_high: 0
+      birdBossKilled: 0
+      octopusBossKilled: 0
+      scarabBossKilled: 0
+      hydraBossNatureKilled: 0
+      hydraBossSeaKilled: 0
+      hydraBossDesertKilled: 0
+  - objectID: 0
+    moddedObjectID: MyNewBag1
+    amount: 1
+    craftingConsumesEntityAmount: 0
+    entityAmountToConsume: 0
+    allowCraftingNone: 0
+    craftingTime: 3
+    hasPrerequisites: 0
+    prerequisites:
+      contentBundlePresent:
+        hasValue: 0
+        value:
+          m_address:
+            m_low: 0
+            m_high: 0
+      contentBundleAbsent:
+        hasValue: 0
+        value:
+          m_address:
+            m_low: 0
+            m_high: 0
+      birdBossKilled: 0
+      octopusBossKilled: 0
+      scarabBossKilled: 0
+      hydraBossNatureKilled: 0
+      hydraBossSeaKilled: 0
+      hydraBossDesertKilled: 0
+  - objectID: 0
+    moddedObjectID: MyNewPet1
+    amount: 1
+    craftingConsumesEntityAmount: 0
+    entityAmountToConsume: 0
+    allowCraftingNone: 0
+    craftingTime: 3
+    hasPrerequisites: 0
+    prerequisites:
+      contentBundlePresent:
+        hasValue: 0
+        value:
+          m_address:
+            m_low: 0
+            m_high: 0
+      contentBundleAbsent:
+        hasValue: 0
+        value:
+          m_address:
+            m_low: 0
+            m_high: 0
+      birdBossKilled: 0
+      octopusBossKilled: 0
+      scarabBossKilled: 0
+      hydraBossNatureKilled: 0
+      hydraBossSeaKilled: 0
+      hydraBossDesertKilled: 0
+  includeCraftedObjectsFromBuildings: []
+  extractableType: 0
+  minMaxRandomDefaultExtractedOutputAmount: {x: 0, y: 0}
+  minMaxRandomDefaultCraftingTime: {x: 0, y: 0}
+--- !u!114 &-5214872118454234098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079032877593378099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b275e5f92732148048d7b77e264ac30e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ShapeType: 0
+  m_PrimitiveCenter:
+    x: 0
+    y: 0.5
+    z: 0
+  m_PrimitiveSize:
+    x: 1
+    y: 1
+    z: 1
+  m_PrimitiveOrientation:
+    Value:
+      x: 0
+      y: 0
+      z: 0
+    RotationOrder: 4
+  m_Capsule:
+    Height: 1
+    Radius: 0.5
+    Axis: 0
+  m_Cylinder:
+    Height: 1
+    Radius: 0.5
+    Axis: 2
+  m_CylinderSideCount: 20
+  m_SphereRadius: 0.5
+  m_MinimumSkinnedVertexWeight: 0.1
+  m_ConvexHullGenerationParameters:
+    m_SimplificationTolerance: 0.015
+    m_BevelRadius: 0
+    m_MinimumAngle: 2.5000002
+  m_CustomMesh: {fileID: 0}
+  m_ForceUnique: 0
+  m_Material:
+    m_SupportsTemplate: 1
+    m_Template: {fileID: 0}
+    m_CollisionResponse:
+      m_Override: 0
+      m_Value: 0
+    m_Friction:
+      m_Override: 0
+      m_Value:
+        Value: 0.5
+        CombineMode: 0
+    m_Restitution:
+      m_Override: 0
+      m_Value:
+        Value: 0
+        CombineMode: 2
+    m_BelongsToCategories:
+      m_Override: 0
+      m_Value:
+        Category00: 1
+        Category01: 0
+        Category02: 0
+        Category03: 0
+        Category04: 0
+        Category05: 0
+        Category06: 0
+        Category07: 0
+        Category08: 0
+        Category09: 0
+        Category10: 0
+        Category11: 0
+        Category12: 0
+        Category13: 0
+        Category14: 0
+        Category15: 0
+        Category16: 0
+        Category17: 0
+        Category18: 0
+        Category19: 0
+        Category20: 0
+        Category21: 0
+        Category22: 0
+        Category23: 0
+        Category24: 0
+        Category25: 0
+        Category26: 0
+        Category27: 0
+        Category28: 0
+        Category29: 0
+        Category30: 0
+        Category31: 0
+    m_CollidesWithCategories:
+      m_Override: 0
+      m_Value:
+        Category00: 1
+        Category01: 0
+        Category02: 1
+        Category03: 0
+        Category04: 1
+        Category05: 0
+        Category06: 0
+        Category07: 0
+        Category08: 0
+        Category09: 0
+        Category10: 0
+        Category11: 0
+        Category12: 0
+        Category13: 0
+        Category14: 0
+        Category15: 0
+        Category16: 0
+        Category17: 0
+        Category18: 0
+        Category19: 0
+        Category20: 0
+        Category21: 0
+        Category22: 0
+        Category23: 0
+        Category24: 0
+        Category25: 0
+        Category26: 0
+        Category27: 0
+        Category28: 0
+        Category29: 0
+        Category30: 0
+        Category31: 0
+    m_CustomMaterialTags:
+      m_Override: 0
+      m_Value:
+        Tag00: 0
+        Tag01: 0
+        Tag02: 0
+        Tag03: 0
+        Tag04: 0
+        Tag05: 0
+        Tag06: 0
+        Tag07: 0
+    m_SerializedVersion: 1
+  m_SerializedVersion: 1
+--- !u!114 &-1570740171647130066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079032877593378099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 793611198, guid: 3392f4c23e1d8662d749dabb2361ee02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playFailedEffectOnZeroDamage: 0
+--- !u!114 &1655334241864386370
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079032877593378099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1594252633, guid: 3392f4c23e1d8662d749dabb2361ee02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dontCalculateHealthFromLevel: 0
+  overrideStartHealth: 0
+  normalizedOverrideStartHealth: 1
+  startHealth: 2
+  maxHealth: 2
+  maxHealthMultiplier: 1
+  hasHealthRegeneration: 1
+  healInCombatAsWell: 0
+  healthIncreasePercentPerFiveSeconds: 100
+  healDelayAfterLeavingCombat: 5
+  level: {fileID: 0}
+--- !u!114 &3421646533521236768
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079032877593378099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1739311503, guid: 3392f4c23e1d8662d749dabb2361ee02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prefabTileSize: {x: 1, y: 1}
+  prefabCornerOffset: {x: 0, y: 0}
+  centerIsAtEntityPosition: 0
+  objectCanBeToggledToNewNonRotationOption: 0
+  toggledToNewNonRotationOptions: 0
+  variationToPlace: 0
+  canBePlacedOnPlayer: 0
+  canBePlacedOnAnyWalkableTile: 1
+  canBePlacedOnWater: 0
+  canBePlacedOnLava: 0
+  canBePlacedOnPit: 0
+  canBePlacedOnBlockingObjects: 0
+  canBePlacedOnLowColliders: 0
+  dontDestroyObjectIfInvalidPlacement: 0
+  canBePlacedOnImmuneTiles: 0
+  dontBlockRoots: 0
+  canBePlacedOnObjects: 
+  canNotBePlacedOnObjects: 
+  hasVariationsThatCanBePlacedOnWalls: 0
+  canPlaceOnSideOfWall: 0
+  wallSideVariationStartsOnIndex1: 0
+  blocksHangingWallObjects: 0
+  appearInMapUI: 0
+  mapColor: {r: 0, g: 0, b: 0, a: 0}
+  alignWithPlayerDirection: 0
+  displayPlaceableType: 0
+--- !u!114 &6006396358566837980
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079032877593378099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 775935493, guid: f8b40f5d7f8d7c18ee25ec4e04143ad5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  orientationSupport: 0
+  largeAnimationHistorySupport: 0
+--- !u!114 &2408510077956113027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079032877593378099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c16549610bfe4458aa9389201d072bb6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &-6126514243180674255
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079032877593378099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c79d771cedb4794bf100ce60df5f764, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DefaultGhostMode: 0
+  SupportedGhostModes: 3
+  OptimizationMode: 1
+  Importance: 1
+  prefabId: 596934536b321924b9b8d12db472c86f
+  HasOwner: 0
+  SupportAutoCommandTarget: 1
+  TrackInterpolationDelay: 0
+  GhostGroup: 0
+  UsePreSerialization: 0
+  DontUsePredictionBackup: 0
+--- !u!114 &-1467599478883854793
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079032877593378099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 83705680, guid: 3392f4c23e1d8662d749dabb2361ee02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &-5912370305574063209
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079032877593378099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1798704345, guid: 3392f4c23e1d8662d749dabb2361ee02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &-1881372350514242527
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079032877593378099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 178800199, guid: 3392f4c23e1d8662d749dabb2361ee02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playIdleAnimation: 1
+--- !u!114 &-1631281963905847828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079032877593378099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1089278989, guid: 3392f4c23e1d8662d749dabb2361ee02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  duration: 0
+  refreshStateOnNewDamageTaken: 0
+--- !u!114 &543511199528345891
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079032877593378099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 282287656, guid: 3392f4c23e1d8662d749dabb2361ee02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  overrideTimeBeforeDestroy: 0
+  timeBeforeDestroy: 0
+  timeBeforeLootDrop: 0
+  skipDeathAnimation: 0
+--- !u!114 &-1944030801504157920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079032877593378099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -818048808, guid: 3392f4c23e1d8662d749dabb2361ee02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  calculateReductionFromLevel: 0
+  reductionMultiplier: 1
+  reduction: 0
+  maxDamagePerHit: 1
+  minDamagePerHit: 0
+  ignoreReductionWhenDamagedByDrill: 0
+  level: {fileID: 0}
+--- !u!114 &6867260018831058765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079032877593378099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 74837128, guid: 3392f4c23e1d8662d749dabb2361ee02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  initialDirection:
+    x: 0
+    y: 0
+    z: -1
+  rotatePhysics: 0
+  rotationIconOffset: 0
+--- !u!114 &1825923352253544862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079032877593378099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -2043779946, guid: eafa8b18b36bc2c13769445b0c6b65b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  useSecondInteraction: 0
+  interactSubIndex: 0
+--- !u!114 &5327954064021867917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079032877593378099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1596865243, guid: 3392f4c23e1d8662d749dabb2361ee02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  termKey: MyNewWorkbench1
+  languageGenders: []

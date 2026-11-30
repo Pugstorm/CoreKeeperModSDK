@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 789715323, guid: 5a7e404e57a3ed387bf565f46c30b9c1, type: 3}
+  m_Name: MyNewPet
+  m_EditorClassIdentifier: 
+  m_overload:
+    m_address:
+      m_low: 0
+      m_high: 0
+  m_address:
+    m_low: 5415548813503267735
+    m_high: -4194993410747849046
+  m_dynamicCollections:
+    m_list: []
+  prefab: {fileID: 1305594495806966, guid: 4443cae65efd4b178b24251400f9afc2, type: 3}
+  poolParams:
+    m_address:
+      m_low: 8927380387929206228
+      m_high: -4924425506434116102
+  references:
+    version: 2
+    RefIds: []

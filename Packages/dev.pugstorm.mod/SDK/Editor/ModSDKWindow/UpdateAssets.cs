@@ -14,7 +14,6 @@ namespace PugMod
         public class UpdateAssets
         {
             public const string PENDING_PACKAGING_FLAG = "PugMod.PendingPackaging";
-            private const string ASSET_RIPPER_PATH_KEY = "PugMod/SDKWindow/AssetRipperPath";
             public const string TEMP_IMPORT_PATH = "Assets/ImportedGameAssets_Temp";
 
             private readonly List<string> _sdkAssemblyMetaFilesToCopy = new List<string>
@@ -23,113 +22,75 @@ namespace PugMod
                 "ScriptableData.dll.meta",
             };
 
-            private DropdownField _assetRipperPathDropDown;
-            private Button _browseButton;
+            private static bool _isUpdatingAssets;
             private Button _updateAssetsButton;
 
             private static readonly Regex GUIDRegex = new(@"guid:\s*([a-f0-9]{32})", RegexOptions.Compiled);
+            private static readonly Regex TextureCompressionRegex = new(@"(?m)^([ \t]+textureCompression:\s*)[1-9]", RegexOptions.Compiled);
             private static readonly Regex FontGlyphRectRegex = new(@"(?m)^([ \t]+)m_(XMin|YMin|Width|Height):", RegexOptions.Compiled);
 
             public void OnEnable(VisualElement root)
             {
-                _assetRipperPathDropDown = root.Q<DropdownField>("UpdateAssetsChooseAssetRipperPath");
-                _browseButton = root.Q<Button>("UpdateAssetsChooseGamePathManually");
                 _updateAssetsButton = root.Q<Button>("UpdateAssetsUpdateButton");
-                _assetRipperPathDropDown.choices = new List<string>();
-
-                if (EditorPrefs.HasKey(ASSET_RIPPER_PATH_KEY))
-                {
-                    var chosenPath = EditorPrefs.GetString(ASSET_RIPPER_PATH_KEY);
-                    if (!string.IsNullOrEmpty(chosenPath) && VerifyPath(chosenPath, true))
-                    {
-                        if (!_assetRipperPathDropDown.choices.Contains(chosenPath))
-                        {
-                            _assetRipperPathDropDown.choices.Add(chosenPath);
-                        }
-                        _assetRipperPathDropDown.index = _assetRipperPathDropDown.choices.IndexOf(chosenPath);
-                    }
-                }
-
-                _assetRipperPathDropDown.RegisterCallback<ChangeEvent<string>>(evt =>
-                {
-                    if (string.IsNullOrEmpty(evt.newValue))
-                    {
-                        EditorPrefs.DeleteKey(ASSET_RIPPER_PATH_KEY);
-                        return;
-                    }
-                    EditorPrefs.SetString(ASSET_RIPPER_PATH_KEY, evt.newValue);
-                });
-
-                _browseButton.clicked += OpenFolderPanel;
-                _updateAssetsButton.clicked += UpdateAssetsFromAssetRipper;
+                _updateAssetsButton.clicked += ExportAndUpdateAssets;
             }
 
-            private void OpenFolderPanel()
+            private async void ExportAndUpdateAssets()
             {
-                string selectedPath = EditorUtility.OpenFolderPanel("Select AssetRipper folder", "", "");
-
-                if (Path.GetFileName(selectedPath) == "ExportedProject")
-                {
-                    selectedPath = Path.GetDirectoryName(selectedPath);
-                }
-
-                if (string.IsNullOrEmpty(selectedPath) || !VerifyPath(selectedPath))
+                if (_isUpdatingAssets)
                 {
                     return;
                 }
 
-                DirectoryInfo dirInfo = new DirectoryInfo(selectedPath);
-                if (!_assetRipperPathDropDown.choices.Contains(dirInfo.FullName))
-                {
-                    var choices = _assetRipperPathDropDown.choices;
-                    choices.Add(dirInfo.FullName);
-                    choices.Sort();
-                    _assetRipperPathDropDown.choices = choices;
-                }
-                _assetRipperPathDropDown.index = _assetRipperPathDropDown.choices.IndexOf(dirInfo.FullName);
-            }
-
-            private bool VerifyPath(string path, bool silent = false)
-            {
-                if (!Directory.Exists(path)) return false;
-
-                var exportedProjectPath = Path.Combine(path, "ExportedProject");
-                if (!Directory.Exists(exportedProjectPath)) return false;
-
-                var assetsPath = Path.Combine(exportedProjectPath, "Assets");
-                return Directory.Exists(assetsPath);
-            }
-
-            private void UpdateAssetsFromAssetRipper()
-            {
-                var settings = ImporterSettings.Instance;
-                if (settings == null)
-                {
-                    Debug.LogError("No ImporterSettings instance");
-                    return;
-                }
-
-                var assetRipperPath = _assetRipperPathDropDown.text;
-
-                if (string.IsNullOrEmpty(assetRipperPath) || !VerifyPath(assetRipperPath))
-                {
-                    ShowError("Please select a valid AssetRipper path first.");
-                    return;
-                }
-
+                _isUpdatingAssets = true;
                 _updateAssetsButton.SetEnabled(false);
-                if (!Directory.Exists("Packages/" + AssetPackager.ASSET_PACKAGE_NAME))
-                {
-                    ImportAfterReload();
-                    return;
-                }
+                bool importStarted = false;
 
-                AssetPackager.RemoveExistingPackage(success =>
+                try
+                {
+                    var gamePath = EditorPrefs.GetString(GAME_INSTALL_PATH_KEY, "");
+                    var exportPath = await AssetRipperRunner.ExportAssetsAsync(
+                        gamePath, ImporterSettings.Instance);
+
+                    if (exportPath != null)
+                    {
+                        UpdateAssetsFromAssetRipper(exportPath);
+                        importStarted = true;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    ShowError(ex.Message);
+                }
+                finally
+                {
+                    if (!importStarted)
+                    {
+                        _isUpdatingAssets = false;
+                        _updateAssetsButton.SetEnabled(true);
+                    }
+                }
+            }
+
+            private void UpdateAssetsFromAssetRipper(string assetRipperPath)
+            {
+                _updateAssetsButton.SetEnabled(false);
+
+                // Need to remove old package first to avoid any GUID collisions
+                AssetPackager.RemoveExistingPackage((success, removedPackage) =>
                 {
                     if (!success)
                     {
+                        _isUpdatingAssets = false;
                         _updateAssetsButton.SetEnabled(true);
                         ShowError("Error during package removal");
+                        return;
+                    }
+
+                    // A first import has no old registry to wait for.
+                    if (!removedPackage)
+                    {
+                        ImportAfterReload();
                         return;
                     }
 
@@ -151,6 +112,7 @@ namespace PugMod
                     }
                     finally
                     {
+                        _isUpdatingAssets = false;
                         _updateAssetsButton.SetEnabled(true);
                     }
                 }
@@ -173,6 +135,7 @@ namespace PugMod
                     CopyAssetFolders(assetRipperPath, TEMP_IMPORT_PATH);
                     CopyFonts(assetRipperPath, TEMP_IMPORT_PATH);
                     CopyLocalization(assetRipperPath, TEMP_IMPORT_PATH);
+                    DisableTextureCompression(TEMP_IMPORT_PATH);
 
                     AssetDatabase.Refresh();
 
@@ -180,7 +143,7 @@ namespace PugMod
                 }
                 catch (Exception ex)
                 {
-                    EditorPrefs.DeleteKey(PENDING_PACKAGING_FLAG);
+                    SessionState.EraseBool(PENDING_PACKAGING_FLAG);
                     ShowError($"An error occurred during asset import: {ex.Message}");
                     return;
                 }
@@ -229,17 +192,18 @@ namespace PugMod
                             File.WriteAllText(prefab, prefabYAML);
                         }
                     }
-                    EditorPrefs.SetBool(PENDING_PACKAGING_FLAG, true);
+                    SessionState.SetBool(PENDING_PACKAGING_FLAG, true);
                 }
                 catch (Exception ex)
                 {
-                    EditorPrefs.DeleteKey(PENDING_PACKAGING_FLAG);
+                    SessionState.EraseBool(PENDING_PACKAGING_FLAG);
                     ShowError($"An error occurred during asset processing: {ex.Message}");
                 }
                 finally
                 {
                     AssetDatabase.StopAssetEditing();
                     AssetDatabase.Refresh(ImportAssetOptions.ForceUpdate);
+                    AssetPackager.QueuePendingPackaging();
                 }
             }
 
@@ -305,6 +269,7 @@ namespace PugMod
 
                         if (folderPair.Value == "Shader")
                         {
+                            // The SDK supplies these shaders. Remove exported copies before importing.
                             foreach (var shaderPath in Directory.GetFiles(destPath, "UGC_Dummy_*.shader", SearchOption.AllDirectories))
                             {
                                 FileUtil.DeleteFileOrDirectory(shaderPath);
@@ -345,6 +310,27 @@ namespace PugMod
                     else
                     {
                         Debug.Log($"Directory not found skipping {sourcePath}");
+                    }
+                }
+            }
+
+            // Compressing thousands of textures on import is slow, and the game ships most of them uncompressed anyway.
+            private static void DisableTextureCompression(string rootPath)
+            {
+                foreach (var metaPath in Directory.GetFiles(Path.GetFullPath(rootPath), "*.meta", SearchOption.AllDirectories))
+                {
+                    var metaYAML = File.ReadAllText(metaPath);
+
+                    if (!metaYAML.Contains("TextureImporter:"))
+                    {
+                        continue;
+                    }
+
+                    var uncompressedMetaYAML = TextureCompressionRegex.Replace(metaYAML, "${1}0");
+
+                    if (uncompressedMetaYAML != metaYAML)
+                    {
+                        File.WriteAllText(metaPath, uncompressedMetaYAML);
                     }
                 }
             }

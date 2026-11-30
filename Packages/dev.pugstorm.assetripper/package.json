@@ -1,0 +1,10 @@
+{
+  "name": "dev.pugstorm.assetripper",
+  "version": "1.2.1",
+  "displayName": "AssetRipper",
+  "description": "Unmodified AssetRipper 1.2.1 tool, used to extract Core Keeper assets",
+  "unity": "2021.3",
+  "license": "GPL-3.0",
+  "licensesUrl": "https://github.com/AssetRipper/AssetRipper/blob/1.2.1/LICENSE.md",
+  "documentationUrl": "https://github.com/AssetRipper/AssetRipper/tree/1.2.1"
+}

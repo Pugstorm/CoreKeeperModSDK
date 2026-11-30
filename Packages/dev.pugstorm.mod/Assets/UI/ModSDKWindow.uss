@@ -129,6 +129,15 @@
     padding-left: 0;
 }
 
+.mod-settings-advanced > .unity-foldout__content {
+    margin-left: 0;
+    padding-left: 0;
+}
+
+#ModSettings {
+    margin-top: 5px;
+}
+
 .workshop-additional-media #SteamVideoUrl {
     margin-top: 12px;
 }

@@ -61,6 +61,7 @@ namespace PugMod
 				else if (_gamePathDropDown.choices?.Count > 0)
 				{
 					_gamePathDropDown.index = 0;
+					EditorPrefs.SetString(GAME_INSTALL_PATH_KEY, _gamePathDropDown.value);
 				}
 				
 				_gamePathDropDown.RegisterCallback<ChangeEvent<string>>(evt =>

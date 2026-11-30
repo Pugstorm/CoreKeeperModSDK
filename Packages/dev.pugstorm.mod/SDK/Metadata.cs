@@ -14,6 +14,7 @@ namespace PugMod
 	{
 		public string guid;
 		public string name;
+		public string version;
 		[HideInInspector] public string displayName;
 		public bool skipSafetyChecks;
 		public bool disableScripts;

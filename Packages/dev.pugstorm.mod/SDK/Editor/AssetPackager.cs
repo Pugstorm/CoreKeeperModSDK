@@ -1,7 +1,10 @@
 ﻿using System;
 using System.IO;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.AddressableAssets.Settings;
+using UnityEditor.PackageManager;
+using UnityEditor.PackageManager.Requests;
 using UnityEngine;
 
 namespace PugMod
@@ -18,15 +21,26 @@ namespace PugMod
 
 		static AssetPackager()
 		{
-			EditorApplication.delayCall += CheckForPendingPackaging;
+			QueuePendingPackaging();
 			ScriptableDataEditorUtility.onDataBlockCacheInvalidated += ClearDataBlockCaches;
+		}
+
+		internal static void QueuePendingPackaging()
+		{
+			EditorApplication.delayCall -= CheckForPendingPackaging;
+			EditorApplication.delayCall += CheckForPendingPackaging;
 		}
 
 		private static void CheckForPendingPackaging()
 		{
-			if (EditorPrefs.GetBool(ModSDKWindow.UpdateAssets.PENDING_PACKAGING_FLAG, false))
+			if (SessionState.GetBool(ModSDKWindow.UpdateAssets.PENDING_PACKAGING_FLAG, false))
 			{
-				EditorPrefs.DeleteKey(ModSDKWindow.UpdateAssets.PENDING_PACKAGING_FLAG);
+				if (EditorApplication.isCompiling || EditorApplication.isUpdating)
+				{
+					QueuePendingPackaging();
+					return;
+				}
+				SessionState.EraseBool(ModSDKWindow.UpdateAssets.PENDING_PACKAGING_FLAG);
 				InstallEmbeddedPackage(Path.GetFullPath(ModSDKWindow.UpdateAssets.TEMP_IMPORT_PATH));
 			}
 		}
@@ -74,7 +88,7 @@ namespace PugMod
 				UnityEditor.PackageManager.Client.Resolve();
 
 				// Hide these layers in the Scene view by default after importing game assets.
-				foreach (var layerName in new[] { "ShadowsOnly", "TransparentFX", "CeilingHole" })
+				foreach (var layerName in new[] { "ShadowsOnly", "TransparentFX", "CeilingHole", "IndirectOnly" })
 				{
 					var layer = LayerMask.NameToLayer(layerName);
 					if (layer >= 0)
@@ -96,8 +110,106 @@ namespace PugMod
 			}
 		}
 
+		private static ListRequest _listRequest;
+		private static RemoveRequest _removeRequest;
+		private static Action<bool, bool> _removePackageCallback;
+
 		// TODO: Move this somewhere else (separate package utility?)
-		public static void RemoveExistingPackage(Action<bool> callback)
+		public static void RemoveExistingPackage(Action<bool, bool> callback)
+		{
+			_removePackageCallback = callback;
+			_listRequest = Client.List(true);
+			EditorApplication.update += CheckExistingPackageProgress;
+		}
+
+		private static void CheckExistingPackageProgress()
+		{
+			EditorUtility.DisplayProgressBar("Packaging Assets", "Removing any existing package", 0f);
+
+			if (_listRequest == null)
+			{
+				Debug.LogError("List request null unexpectedly");
+				EditorApplication.update -= CheckExistingPackageProgress;
+				EditorUtility.ClearProgressBar();
+				return;
+			}
+
+			if (!_listRequest.IsCompleted)
+			{
+				return;
+			}
+
+			EditorApplication.update -= CheckExistingPackageProgress;
+			EditorUtility.ClearProgressBar();
+
+			if (_listRequest.Status != StatusCode.Success)
+			{
+				Debug.LogError($"Failed to get package list {_listRequest.Error.message}");
+				_listRequest = null;
+				_removePackageCallback(false, false);
+				return;
+			}
+
+			var existingPackage = _listRequest.Result.FirstOrDefault(p => p.name == ASSET_PACKAGE_NAME);
+			_listRequest = null;
+
+			if (existingPackage == null)
+			{
+				Debug.Log("No existing package found");
+				_removePackageCallback(true, false);
+				return;
+			}
+
+			if (existingPackage.source == PackageSource.Embedded)
+			{
+				RemoveEmbeddedPackage();
+				_removePackageCallback(true, true);
+				return;
+			}
+
+			// Older SDK versions installed the assets as a tarball, which has to be removed through the package manager.
+			_removeRequest = Client.Remove(ASSET_PACKAGE_NAME);
+			EditorApplication.update += RemoveExistingPackageProgress;
+		}
+
+		private static void RemoveExistingPackageProgress()
+		{
+			EditorUtility.DisplayProgressBar("Packaging Assets", "Removing old package...", 0.75f);
+			if (_removeRequest == null)
+			{
+				Debug.LogError("remove request null unexpectedly");
+				EditorApplication.update -= RemoveExistingPackageProgress;
+				EditorUtility.ClearProgressBar();
+				return;
+			}
+
+			if (!_removeRequest.IsCompleted)
+			{
+				return;
+			}
+
+			EditorApplication.update -= RemoveExistingPackageProgress;
+			EditorUtility.ClearProgressBar();
+
+			if (_removeRequest.Status != StatusCode.Success)
+			{
+				Debug.LogError($"Failed to remove existing package: {_removeRequest.Error.message}");
+				_removeRequest = null;
+				_removePackageCallback(false, false);
+				return;
+			}
+
+			Debug.Log($"Removed old package {_removeRequest.PackageIdOrName}");
+
+			_removeRequest = null;
+			AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+
+			EditorApplication.delayCall += () =>
+			{
+				_removePackageCallback(true, true);
+			};
+		}
+		private static void RemoveEmbeddedPackage()
 		{
 #if PUG_MOD_SDK
 			ImportedGameAssetsReadOnly.AllowInternalWrites = true;
@@ -117,7 +229,6 @@ namespace PugMod
 				ImportedGameAssetsReadOnly.AllowInternalWrites = false;
 #endif
 			}
-			callback(true);
 		}
 
 		private static void ClearDataBlockCaches()

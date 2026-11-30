@@ -85,7 +85,7 @@ namespace PugMod
 			// Import UXML
 			var uxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Packages/dev.pugstorm.mod/Assets/UI/AcceptTermsPopUp.uxml");
 
-			root.Add(uxml.CloneTree());
+			uxml.CloneTree(root);
 
 			root.Q<Button>("AcceptButton").clicked += () =>
 			{

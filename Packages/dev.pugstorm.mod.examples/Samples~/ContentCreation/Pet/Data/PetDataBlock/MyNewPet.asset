@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1210248027, guid: 3392f4c23e1d8662d749dabb2361ee02, type: 3}
+  m_Name: MyNewPet
+  m_EditorClassIdentifier: 
+  m_overload:
+    m_address:
+      m_low: 0
+      m_high: 0
+  m_address:
+    m_low: 5552260816761661516
+    m_high: 7128379092196144058
+  m_dynamicCollections:
+    m_list: []
+  talentPool:
+  - m_address:
+      m_low: 4763688816656032635
+      m_high: 1496424152869916598
+  - m_address:
+      m_low: 4815117490933495005
+      m_high: 3463340318253772160
+  - m_address:
+      m_low: 4823972209552158237
+      m_high: 7694406470089102500
+  skins:
+  - gradientMapRef:
+      m_address:
+        m_low: -4578952875141465350
+        m_high: -8880813204588039496
+  - gradientMapRef:
+      m_address:
+        m_low: 5509173395362273268
+        m_high: -1738169014443018309
+  - gradientMapRef:
+      m_address:
+        m_low: 4633340635786509433
+        m_high: -2546419536389697354
+  - gradientMapRef:
+      m_address:
+        m_low: 5163554987380963437
+        m_high: 2222659312554970293
+  references:
+    version: 2
+    RefIds: []

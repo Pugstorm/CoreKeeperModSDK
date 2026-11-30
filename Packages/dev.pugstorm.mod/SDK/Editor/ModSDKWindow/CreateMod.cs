@@ -20,6 +20,8 @@ namespace PugMod
 			private Button _localExportButton;
 			private ListView _modDependencyList;
 			private Toggle _requiredMultiplayerToggle;
+			private TextField _versionField;
+			private Foldout _advancedFoldout;
 			private Button _installModButton;
 			private Button _uninstallModButton;
 			private Button _buildModButton;
@@ -62,6 +64,9 @@ namespace PugMod
 				_localExportButton = root.Q<Button>("LocalExportButton");
 				_modDependencyList = root.Q<ListView>("ModDependencies");
 				_requiredMultiplayerToggle = root.Q<Toggle>("RequiredOnServerAndClient");
+				_advancedFoldout = root.Q<Foldout>("ModSettingsAdvanced");
+				_versionField = root.Q<TextField>("ModVersion");
+				_versionField.isDelayed = true;
 				_installModButton = root.Q<Button>("InstallModButton");
 				_uninstallModButton = root.Q<Button>("UninstallModButton");
 				_buildModButton = root.Q<Button>("BuildingButton");
@@ -133,7 +138,8 @@ namespace PugMod
 					_callbacks[toggle] = newCallback;
 
 					var depNameElement = element.Q<TextField>("ModDependencyEntryName");
-					depNameElement.value = _dependencies[index].Value.modName;
+					depNameElement.isDelayed = true;
+					depNameElement.SetValueWithoutNotify(_dependencies[index].Value.modName);
 
 					if (_callbacks.Remove(depNameElement, out var existingTextCallback))
 					{
@@ -346,6 +352,16 @@ namespace PugMod
 					}
 				});
 
+				_versionField.RegisterValueChangedCallback(evt =>
+				{
+					if (GetModSettings(out var modBuilderSettings) && modBuilderSettings.metadata.version != evt.newValue)
+					{
+						modBuilderSettings.metadata.version = evt.newValue?.Trim();
+						EditorUtility.SetDirty(modBuilderSettings);
+						AssetDatabase.SaveAssetIfDirty(modBuilderSettings);
+					}
+				});
+
 				UpdateSelection();
 			}
 
@@ -377,7 +393,7 @@ namespace PugMod
 					metadataDependency.modName = evt.newValue;
 					modBuilderSettings.metadata.dependencies[index] = metadataDependency;
 					EditorUtility.SetDirty(modBuilderSettings);
-					//AssetDatabase.SaveAssetIfDirty(modBuilderSettings);
+					AssetDatabase.SaveAssetIfDirty(modBuilderSettings);
 				}
 			}
 
@@ -491,6 +507,13 @@ namespace PugMod
 				_localExportForm.style.display = DisplayStyle.Flex;
 
 				_requiredMultiplayerToggle.value = modBuilderSettings.metadata.requiredOn == ModMetadata.ModExistsOn.ClientAndServer;
+				_versionField.SetValueWithoutNotify(modBuilderSettings.metadata.version ?? string.Empty);
+
+				if (!string.IsNullOrEmpty(modBuilderSettings.metadata.version) || modBuilderSettings.metadata.dependencies is { Count: > 0 } ||
+				    modBuilderSettings.metadata.requiredOn != ModMetadata.ModExistsOn.None)
+				{
+					_advancedFoldout.value = true;
+				}
 
 				_dependencies.Clear();
 				foreach (var dep in modBuilderSettings.metadata.dependencies)

@@ -313,6 +313,12 @@
         "com.unity.modules.imgui": "1.0.0"
       }
     },
+    "dev.pugstorm.assetripper": {
+      "version": "file:dev.pugstorm.assetripper",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {}
+    },
     "dev.pugstorm.mod": {
       "version": "file:dev.pugstorm.mod",
       "depth": 0,
@@ -320,6 +326,12 @@
       "dependencies": {
         "dev.pugstorm.scriptabledata": "0.1.0"
       }
+    },
+    "dev.pugstorm.mod.examples": {
+      "version": "file:dev.pugstorm.mod.examples",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {}
     },
     "dev.pugstorm.scriptabledata": {
       "version": "file:dev.pugstorm.scriptabledata",

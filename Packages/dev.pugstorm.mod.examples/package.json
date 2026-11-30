@@ -1,0 +1,43 @@
+{
+  "name": "dev.pugstorm.mod.examples",
+  "displayName": "Core Keeper Mod Examples",
+  "version": "1.0.0",
+  "unity": "6000.0",
+  "author": {
+    "name": "Pugstorm",
+    "url": "https://pugstorm.eu/"
+  },
+  "description": "Very simple example mods to give you a starting point for modding Core Keeper. Your use case is probably more advanced, but these show some of the basics. Import the ones you want from the Samples tab, each example is its own mod that can be built from the Mod SDK window.",
+  "samples": [
+    {
+      "displayName": "Content Creation",
+      "description": "Adds a new enemy, a workbench, a tileset, a custom scene and a pet.",
+      "path": "Samples~/ContentCreation"
+    },
+    {
+      "displayName": "ECS And Networking",
+      "description": "A simple ECS system and an RPC sent between client and server.",
+      "path": "Samples~/ECSAndNetworking"
+    },
+    {
+      "displayName": "Harmony Patching",
+      "description": "Uses Harmony to patch game code, for example disabling environment spawns and teleporting after eating.",
+      "path": "Samples~/HarmonyPatching"
+    },
+    {
+      "displayName": "Mod Utilities",
+      "description": "Enables the console and adds custom console commands.",
+      "path": "Samples~/ModUtilities"
+    },
+    {
+      "displayName": "Mod Saves",
+      "description": "Saves custom component and buffer data in the world save by implementing IModSavedType.",
+      "path": "Samples~/ModSaves"
+    },
+    {
+      "displayName": "Texture Mod",
+      "description": "Reskins and recolors the player, adds gradient maps, sprite asset skins and ground fog.",
+      "path": "Samples~/TextureMod"
+    }
+  ]
+}

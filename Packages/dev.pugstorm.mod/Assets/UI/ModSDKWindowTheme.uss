@@ -249,6 +249,23 @@
     background-color: rgb(46, 56, 70);
 }
 
+#ModDependencies,
+#ModDependencies .unity-collection-view__scroll-view,
+#ModDependencies .unity-list-view__footer,
+#ModDependencies .unity-list-view__footer Button,
+#ModDependencies .unity-list-view__foldout-header > .unity-foldout__toggle {
+    background-color: transparent;
+}
+
+#ModDependencies .unity-collection-view__item,
+#ModDependencies .unity-collection-view__item:hover {
+    background-color: rgb(58, 72, 92);
+}
+
+#ModDependencies .unity-list-view__footer Button:hover {
+    background-color: rgb(74, 92, 116);
+}
+
 .main-root .sdk-checkbox > .unity-toggle__input > .unity-toggle__checkmark {
     background-image: none;
     background-color: transparent;

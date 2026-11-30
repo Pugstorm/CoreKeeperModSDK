@@ -14,10 +14,10 @@
         <ui:VisualElement name="Content" class="content-panel">
             <ui:Label text="Welcome to Core Keepers&apos; ModSDK!" name="Title" class="window-title" />
             <ui:VisualElement name="StartView" class="view" style="display: flex;">
-                <ui:Label text="First go to the &lt;link=UpdateSDKTabButton&gt;Update SDK&lt;/link&gt; menu and pull in the necessary game files from the &lt;i&gt;Core Keeper&lt;/i&gt; game folder, afterwards follow the Asset Ripper workflow from the &lt;link=gitbook&gt;&lt;u&gt;GitBook&lt;/u&gt;&lt;/link&gt; modding guide.&#10;&#10;Once you&apos;ve updated the SDK and the Assets you can feel free to check out the examples mods made by us by extracting the Assets/Examples zip file into the same folder as the zip.&#10;&#10;You can create a Mod in the &lt;link=ModTabButton&gt;Mod Management&lt;/link&gt; menu. The typical workflow is to name and create the mod, which will construct the basic mod structure in the project at &quot;Assets/Mod_Name&quot;. Then you can add and modify mod files as you wish to create the desired functionality.&#10;&#10;Once you&apos;re ready to upload your mod you can head over to either the Steam Workshop or the Mod.IO page, depending on which platform you want to upload the mod to. Do the upload step again when you want to update the mod." display-tooltip-when-elided="true" name="StartViewText" enable-rich-text="true" class="info-text" />
+                <ui:Label text="First go to the &lt;link=UpdateSDKTabButton&gt;Update SDK&lt;/link&gt; menu and pull in the necessary game files from the &lt;i&gt;Core Keeper&lt;/i&gt; game folder, then press Update Game Assets to extract and import assets automatically. See the &lt;link=gitbook&gt;&lt;u&gt;GitBook&lt;/u&gt;&lt;/link&gt; modding guide.&#10;&#10;Once you&apos;ve updated the SDK and the Assets you can feel free to check out the examples mods made by us by extracting the Assets/Examples zip file into the same folder as the zip.&#10;&#10;You can create a Mod in the &lt;link=ModTabButton&gt;Mod Management&lt;/link&gt; menu. The typical workflow is to name and create the mod, which will construct the basic mod structure in the project at &quot;Assets/Mod_Name&quot;. Then you can add and modify mod files as you wish to create the desired functionality.&#10;&#10;Once you&apos;re ready to upload your mod you can head over to either the Steam Workshop or the Mod.IO page, depending on which platform you want to upload the mod to. Do the upload step again when you want to update the mod." display-tooltip-when-elided="true" name="StartViewText" enable-rich-text="true" class="info-text" />
             </ui:VisualElement>
             <ui:VisualElement name="UpdateSDKView" class="view">
-                <ui:Label text="Select the path to Core Keepers&apos; install folder and Assets extracted by Asset Ripper, then press Update to import the latest modding resources into the ModSDK." display-tooltip-when-elided="true" name="UpdateSDKInfoText" enable-rich-text="true" tooltip="Always update Core Keeper files first, and Assets after, not the other way around!" class="info-text" />
+                <ui:Label text="Select Core Keeper&apos;s install folder, update the game files, then use Update Game Assets to extract and import the assets automatically." display-tooltip-when-elided="true" name="UpdateSDKInfoText" enable-rich-text="true" tooltip="Always update Core Keeper files first, and Assets after, not the other way around!" class="info-text" />
                 <ui:VisualElement class="section-card">
                     <ui:DropdownField label="Install Path" index="-1" name="UpdateSDKChooseGamePath" class="field-row field-wide" />
                     <ui:VisualElement name="UpdateSDKButtons" class="button-group">
@@ -26,9 +26,8 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement class="section-card">
-                    <ui:DropdownField label="Assets Path" index="-1" name="UpdateAssetsChooseAssetRipperPath" class="field-row field-wide" />
+                    <ui:Label text="Update Game Assets extracts a fresh copy from the Install Path above, then imports it. Uses the installed AssetRipper 1.2.1 package." class="hint-text" />
                     <ui:VisualElement name="UpdateAssetsButtons" class="button-group">
-                        <ui:Button text="Select path to Core Keeper Assets" display-tooltip-when-elided="true" name="UpdateAssetsChooseGamePathManually" class="action-button" />
                         <ui:Button text="Update Game Assets" display-tooltip-when-elided="true" name="UpdateAssetsUpdateButton" class="action-button" />
                     </ui:VisualElement>
                 </ui:VisualElement>
@@ -100,16 +99,19 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="LocalExportForm">
-                    <ui:VisualElement name="ModSettings" class="section-card">
-                        <ui:Toggle label="Require for multiplayer" name="RequiredOnServerAndClient" tooltip="Will enforce the mod to be present for connecting clients as well" class="field-row sdk-checkbox" />
-                        <ui:ListView focusable="true" name="ModDependencies" show-foldout-header="true" show-add-remove-footer="true" header-title="Dependencies" reorderable="true" reorder-mode="Simple" show-border="true" virtualization-method="DynamicHeight" show-alternating-row-backgrounds="All" />
-                    </ui:VisualElement>
                     <ui:Label display-tooltip-when-elided="true" name="LocalExportGamePath" text="Go to &apos;Update SDK&apos; to set correct path for mod loading." class="hint-text" />
                     <ui:Button text="Build Mod" display-tooltip-when-elided="true" name="BuildingButton" class="action-button" />
                     <ui:Button text="Install Mod" display-tooltip-when-elided="true" name="InstallModButton" class="action-button" />
                     <ui:Button text="Uninstall Mod" display-tooltip-when-elided="true" name="UninstallModButton" class="action-button" />
                     <ui:Button text="Build and Install Mod" display-tooltip-when-elided="true" name="LocalExportButton" class="action-button" />
                     <ui:Button text="Open Last Build/Install Folder" display-tooltip-when-elided="true" name="OpenLastBuildFolderButton" class="action-button" />
+                    <ui:VisualElement name="ModSettings" class="section-card">
+                        <ui:Foldout text="Advanced" name="ModSettingsAdvanced" value="false" class="mod-settings-advanced">
+                            <ui:Toggle label="Require for multiplayer" name="RequiredOnServerAndClient" tooltip="Will enforce the mod to be present for connecting clients as well" class="field-row sdk-checkbox" />
+                            <ui:TextField label="Version" name="ModVersion" tooltip="Optional mod version, e.g. 1.0.0. Leave empty to skip version checks. If set, players are warned when connecting to a server with a different version of this mod" class="field-row field-wide" />
+                            <ui:ListView focusable="true" name="ModDependencies" show-foldout-header="true" show-add-remove-footer="true" header-title="Dependencies" reorderable="true" reorder-mode="Simple" show-border="true" virtualization-method="DynamicHeight" show-alternating-row-backgrounds="All" />
+                        </ui:Foldout>
+                    </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
